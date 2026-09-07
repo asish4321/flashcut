@@ -68,9 +68,9 @@ if USE_SUPABASE:
     try:
         from supabase import create_client
         supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
-        print('✅  Supabase connected')
+        print('[OK]  Supabase connected')
     except Exception as _sb_err:
-        print(f'⚠️  Supabase connection failed: {_sb_err} — falling back to SQLite')
+        print(f'[WARN]  Supabase connection failed: {_sb_err} — falling back to SQLite')
         USE_SUPABASE = False
 
 # ── ImageKit ──────────────────────────────────────────────
@@ -767,7 +767,7 @@ button:hover{opacity:.9;transform:translateY(-1px)}
       {% if db_mode == 'supabase' %}🟢 Supabase{% else %}🟡 SQLite (local){% endif %}
     </span>
     <span class="badge {% if ik_ok %}ok{% else %}warn{% endif %}">
-      {% if ik_ok %}☁️ ImageKit{% else %}💾 Local uploads{% endif %}
+      {% if ik_ok %}[CDN] ImageKit{% else %}[disk] Local uploads{% endif %}
     </span>
   </div>
   <form method="POST">
@@ -963,9 +963,9 @@ select.ss{background:var(--bg2);border:1px solid var(--border);color:var(--text)
         {% if db_mode == 'supabase' %}🟢 Supabase{% else %}🟡 SQLite{% endif %}
       </span>
       <span class="pill {% if ik_ok %}ok{% else %}warn{% endif %}">
-        {% if ik_ok %}☁️ ImageKit{% else %}💾 Local{% endif %}
+        {% if ik_ok %}[CDN] ImageKit{% else %}[disk] Local{% endif %}
       </span>
-      <span class="pill">👤 {{admin_user}}</span>
+      <span class="pill">[U] {{admin_user}}</span>
       <a href="/admin/logout" class="btn-lo">Logout</a>
     </div>
   </div>
@@ -1160,9 +1160,9 @@ select.ss{background:var(--bg2);border:1px solid var(--border);color:var(--text)
     <div class="sh"><h2><small>Media Library</small>Upload Files</h2></div>
     <div class="storage-info {% if not ik_ok %}warn{% endif %}">
       {% if ik_ok %}
-        <strong>☁️ ImageKit connected</strong> — files are uploaded to the ImageKit CDN and served globally.
+        <strong>[CDN] ImageKit connected</strong> — files are uploaded to the ImageKit CDN and served globally.
       {% else %}
-        <strong>⚠️ ImageKit not configured</strong> — files save locally (lost on Render restart).
+        <strong>[WARN] ImageKit not configured</strong> — files save locally (lost on Render restart).
         Set <code>IMAGEKIT_PUBLIC_KEY</code>, <code>IMAGEKIT_PRIVATE_KEY</code>, <code>IMAGEKIT_URL_ENDPOINT</code>.
       {% endif %}
       &nbsp;&nbsp;|&nbsp;&nbsp;
@@ -1209,8 +1209,8 @@ select.ss{background:var(--bg2);border:1px solid var(--border);color:var(--text)
         <div class="fv full"><label class="lbl">Office Address</label>
           <input class="inp" id="s-address" type="text" placeholder="42 MG Road, Bengaluru, KA 560001"/></div>
       </div>
-      <button class="btn bp" style="min-width:180px" onclick="saveSettings()">💾 Save Settings</button>
-      <span id="settingsSaveMsg" style="margin-left:12px;font-size:.8rem;color:#22c55e;display:none">✅ Saved!</span>
+      <button class="btn bp" style="min-width:180px" onclick="saveSettings()">[disk] Save Settings</button>
+      <span id="settingsSaveMsg" style="margin-left:12px;font-size:.8rem;color:#22c55e;display:none">[OK] Saved!</span>
     </div>
 
     <div class="cp" style="margin-top:20px">
@@ -1223,8 +1223,8 @@ select.ss{background:var(--bg2);border:1px solid var(--border);color:var(--text)
         <div class="fv full"><label class="lbl">Meta Description</label>
           <input class="inp" id="s-meta" type="text" placeholder="Professional video production with editing delivered in 10 minutes."/></div>
       </div>
-      <button class="btn bp" style="min-width:180px" onclick="saveBrandSettings()">💾 Save Brand</button>
-      <span id="brandSaveMsg" style="margin-left:12px;font-size:.8rem;color:#22c55e;display:none">✅ Saved!</span>
+      <button class="btn bp" style="min-width:180px" onclick="saveBrandSettings()">[disk] Save Brand</button>
+      <span id="brandSaveMsg" style="margin-left:12px;font-size:.8rem;color:#22c55e;display:none">[OK] Saved!</span>
     </div>
   </div>
 
@@ -1463,11 +1463,11 @@ async function uploadFile(file){
     const d=await(await fetch('/api/admin/upload',{method:'POST',body:fd})).json();
     bar.style.width='100%';
     if(d.ok){
-      stat.textContent='✅ Uploaded via '+d.storage+'!';
+      stat.textContent='[OK] Uploaded via '+d.storage+'!';
       const isVid=/[.](mp4|mov|webm|avi|mkv)$/i.test(d.filename);
       res.innerHTML=`<div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:14px;margin-top:8px">
         <p style="font-size:.78rem;color:var(--muted);margin-bottom:6px">
-          Storage: <strong style="color:var(--gold)">${d.storage==='imagekit'?'☁️ ImageKit CDN':'💾 Local'}</strong>
+          Storage: <strong style="color:var(--gold)">${d.storage==='imagekit'?'[CDN] ImageKit CDN':'[disk] Local'}</strong>
         </p>
         <code style="background:rgba(212,160,23,.1);color:var(--gold);padding:5px 10px;border-radius:5px;font-size:.78rem;display:block;word-break:break-all">${d.url}</code>
         <button class="btn bg" style="margin-top:8px" onclick="navigator.clipboard.writeText('${d.url}');toast('Copied!')">📋 Copy URL</button>
@@ -1542,10 +1542,10 @@ if __name__ == '__main__':
     if not USE_SUPABASE:
         init_sqlite()
     print('━' * 56)
-    print('🚀  FlashCut  →  http://localhost:5000')
-    print('🔐  Admin      →  http://localhost:5000/admin')
-    print(f'👤  Login       →  {ADMIN_USER} / {ADMIN_PASS}')
-    print(f'🗄️  Database    →  {"Supabase" if USE_SUPABASE else "SQLite (local)"}')
-    print(f'{"☁️ " if USE_IMAGEKIT else "💾 "} Storage     →  {"ImageKit CDN" if USE_IMAGEKIT else "Local uploads"}')
+    print('[*]  FlashCut  →  http://localhost:5000')
+    print('[#]  Admin      →  http://localhost:5000/admin')
+    print(f'[U]  Login       →  {ADMIN_USER} / {ADMIN_PASS}')
+    print(f'[DB]  Database    →  {"Supabase" if USE_SUPABASE else "SQLite (local)"}')
+    print(f'{"[CDN] " if USE_IMAGEKIT else "[disk] "} Storage     →  {"ImageKit CDN" if USE_IMAGEKIT else "Local uploads"}')
     print('━' * 56)
     app.run(debug=True, port=5000)
