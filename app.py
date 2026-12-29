@@ -778,7 +778,7 @@ button:hover{opacity:.9;transform:translateY(-1px)}
     <button type="submit">Sign In →</button>
     {% if error %}<div class="err">{{ error }}</div>{% endif %}
   </form>
-  <div class="hint">Default: <code>flashcut123</code> / <code>43214321</code></div>
+  <div class="hint">Set credentials via environment variables on your server.</div>
 </div>
 </body></html>"""
 
