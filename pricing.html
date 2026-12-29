@@ -744,9 +744,11 @@
     </div>
   </footer>
 
+  <script src="config.js"></script>
   <script src="nav.js"></script>
   <script src="script.js"></script>
 <script src="settings.js"></script>
+  <script src="config.js"></script>
   <script src="nav.js"></script>
   <script src="script.js"></script>
 <script src="settings.js"></script>
@@ -754,7 +756,7 @@
     // ── Live Pricing from Flask ───────────────────────────
     async function loadPricing() {
       try {
-        const res   = await fetch('/api/pricing');
+        const res   = await fetch(apiUrl('/api/pricing'));
         const plans = await res.json();
         if (!plans.length) return;
 

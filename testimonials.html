@@ -398,6 +398,7 @@
   </footer>
 
   <nav class="nav-mobile"></nav>
+  <script src="config.js"></script>
   <script src="nav.js"></script>
   <script src="script.js"></script>
 <script src="settings.js"></script>
@@ -417,7 +418,7 @@
 
   // ── Load reviews from Flask ──────────────────────────
   function loadReviews() {
-    fetch('/api/reviews')
+    fetch(apiUrl('/api/reviews')
       .then(r => r.json())
       .then(function(reviews) {
         var grid = document.getElementById('reviewsGrid');
@@ -565,7 +566,7 @@
 
     btn.textContent = 'Submitting…'; btn.disabled = true;
 
-    fetch('/api/reviews', {
+    fetch(apiUrl('/api/reviews'), {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({name: name, role: role, rating: rating, review: review})

@@ -362,6 +362,7 @@
   </div>
 
   <nav class="nav-mobile"></nav>
+  <script src="config.js"></script>
   <script src="nav.js"></script>
   <script src="script.js"></script>
 <script src="settings.js"></script>
@@ -380,7 +381,7 @@
       const grid = document.getElementById('featured-grid');
       if (!grid) return;
       try {
-        const res   = await fetch('/api/portfolio');
+        const res   = await fetch(apiUrl('/api/portfolio'));
         const items = await res.json();
 
         // Only show items that have a video URL

@@ -4,7 +4,7 @@
  * Included on every HTML page automatically.
  */
 (function () {
-  fetch('/api/settings')
+  fetch(typeof apiUrl === 'function' ? apiUrl('/api/settings') : '/api/settings')
     .then(function (r) { return r.json(); })
     .then(function (s) {
       if (!s || s.error) return;

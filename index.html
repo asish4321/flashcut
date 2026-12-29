@@ -1563,6 +1563,7 @@ nav, section, footer { position: relative; z-index: 1; }
   <!-- MOBILE BOTTOM NAV -->
 
   <nav class="nav-mobile"></nav>
+  <script src="config.js"></script>
   <script src="nav.js"></script>
   <script src="script.js"></script>
 <script src="settings.js"></script>
@@ -1572,7 +1573,7 @@ nav, section, footer { position: relative; z-index: 1; }
     var wrap = document.getElementById('home-pricing-cards');
     if (!wrap) return;
     try {
-      var plans = await (await fetch('/api/pricing')).json();
+      var plans = await (((await fetch(apiUrl('/api/pricing'))).json();
       if (!plans.length) return;
       wrap.innerHTML = plans.map(function(p) {
         var pop = !!p.popular;
@@ -1598,7 +1599,7 @@ nav, section, footer { position: relative; z-index: 1; }
 
   function loadReviews(){
     var t=document.getElementById('testimonial-track'); if(!t) return;
-    fetch('/api/reviews')
+    fetch(apiUrl('/api/reviews')
       .then(function(r){return r.json();})
       .then(function(rv){
         if(!rv.length){
@@ -1625,7 +1626,7 @@ nav, section, footer { position: relative; z-index: 1; }
   (async function(){
     var grid=document.getElementById('home-portfolio-grid'); if(!grid) return;
     try{
-      var items=await(await fetch('/api/portfolio')).json();
+      var items=await(((await fetch(apiUrl('/api/portfolio'))).json();
       // Only show items that have a video URL
       var videos=items.filter(function(item){ return item.video_url && item.video_url.trim()!==''; });
       if(!videos.length) return; // hide section entirely if no videos yet
@@ -1683,7 +1684,7 @@ nav, section, footer { position: relative; z-index: 1; }
           rev=(document.getElementById('reviewText')||{value:''}).value.trim();
       if(rat<1){res.className='review-form-result err';res.textContent='Please select a star rating first.';res.style.display='block';return;}
       btn.textContent='Submitting\u2026';btn.disabled=true;
-      fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},
+      fetch(apiUrl('/api/reviews'), {method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({name:nam,role:rol,rating:rat,review:rev})})
         .then(function(r){return r.json();})
         .then(function(d){

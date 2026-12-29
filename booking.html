@@ -849,6 +849,7 @@
 
   <nav class="nav-mobile"></nav>
 
+  <script src="config.js"></script>
   <script src="nav.js"></script>
   <script>
   // ── Load live packages from /api/pricing ─────────────
@@ -856,7 +857,7 @@
     const wrap = document.getElementById('packageCards');
     if (!wrap) return;
     try {
-      const res   = await fetch('/api/pricing');
+      const res   = await fetch(apiUrl('/api/pricing'));
       const plans = await res.json();
       if (!plans.length) return;
       wrap.innerHTML = plans.map(p => {
@@ -1193,7 +1194,7 @@
 
         // ── 1. Save to Flask / Supabase ───────────────────
         try {
-          const res = await fetch('/api/booking', {
+          const res = await fetch(apiUrl('/api/booking'), {
             method:  'POST',
             headers: {'Content-Type': 'application/json'},
             body:    JSON.stringify(payload),
