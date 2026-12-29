@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "app.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "app.py"
+    }
+  ],
+  "env": {
+    "FLASHCUT_SECRET": "@flashcut_secret",
+    "ADMIN_USER": "@admin_user",
+    "ADMIN_PASS": "@admin_pass",
+    "SUPABASE_URL": "@supabase_url",
+    "SUPABASE_KEY": "@supabase_key",
+    "IMAGEKIT_PUBLIC_KEY": "@imagekit_public_key",
+    "IMAGEKIT_PRIVATE_KEY": "@imagekit_private_key",
+    "IMAGEKIT_URL_ENDPOINT": "@imagekit_url_endpoint",
+    "IMAGEKIT_FOLDER": "@imagekit_folder"
+  }
+}
